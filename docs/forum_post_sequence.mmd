@@ -1,0 +1,41 @@
+sequenceDiagram
+    actor User as 用户
+    participant Frontend as 前端界面 (Vue)
+    participant API as 后端 API (FastAPI)
+    participant Auth as 认证组件 (Deps)
+    participant DB as 数据库 (MySQL)
+
+    Note over User, Frontend: 用户填写帖子标题和内容
+
+    User->>Frontend: 点击“发布帖子”按钮
+    
+    activate Frontend
+    Frontend->>Frontend: 校验输入内容 (非空)
+    
+    Frontend->>API: POST /api/v1/forum/posts
+    Note right of Frontend: Header: Authorization: Bearer <token><br/>Body: { title, content }
+    
+    activate API
+    API->>Auth: get_current_user(token)
+    activate Auth
+    Auth->>Auth: 验证 JWT 签名 & 过期时间
+    Auth-->>API: 返回当前 User 对象
+    deactivate Auth
+    
+    alt Token 无效
+        API-->>Frontend: 401 Unauthorized
+        Frontend-->>User: 提示登录过期
+    else Token 有效
+        API->>DB: Insert into forum_posts (title, content, author_id, created_at)
+        activate DB
+        DB-->>API: 返回新创建的 Post ID
+        deactivate DB
+        
+        API-->>Frontend: 200 OK (Post JSON 数据)
+        deactivate API
+        
+        Frontend->>Frontend: 更新帖子列表 / 跳转详情页
+        Frontend-->>User: 显示“发布成功”
+    end
+    deactivate Frontend
+

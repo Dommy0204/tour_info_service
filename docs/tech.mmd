@@ -1,0 +1,5 @@
+graph TD
+    Client[浏览器] -->|HTTP/REST| Nginx[Nginx 反向代理]
+    Nginx -->|静态资源| Static[前端静态文件]
+    Nginx -->|/api/v1| API[后端 API ]
+    API -->|ORM| DB[MySQL 数据库]

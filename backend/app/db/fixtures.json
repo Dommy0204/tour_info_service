@@ -1,0 +1,134 @@
+{
+  "tour_routes": [
+    {
+      "title": "北京五日游",
+      "category": "domestic",
+      "description": "探索古都北京，游览故宫、长城。",
+      "price": 2500.0,
+      "image_url": "https://img0.baidu.com/it/u=602067148,3949173910&fm=253&app=138&f=JPEG?w=1067&h=800",
+      "is_active": true
+    },
+    {
+      "title": "三亚海滨度假",
+      "category": "domestic",
+      "description": "阳光沙滩，尽享热带风情。",
+      "price": 3500.0,
+      "image_url": "https://q6.itc.cn/images01/20241123/8c4332d63964460b884e161d1ae97da4.jpeg",
+      "is_active": true
+    },
+    {
+      "title": "欧洲十国游",
+      "category": "outbound",
+      "description": "经典欧洲线路，体验异国文化。",
+      "price": 15000.0,
+      "image_url": "https://img1.baidu.com/it/u=3603701418,4257874971&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=667",
+      "is_active": true
+    },
+    {
+        "title": "广州近郊一日游",
+        "category": "suburb",
+        "description": "周末休闲好去处。",
+        "price": 200.0,
+        "image_url": "https://t10.baidu.com/it/u=3686895983,260591172&fm=30&app=106&f=JPEG?w=640&h=395&s=B4987E97DCED7A0D261485E303007033",
+        "is_active": true
+    }
+  ],
+  "scenic_spots": [
+    {
+      "name": "故宫博物院",
+      "level": "5A",
+      "description": "中国明清两代的皇家宫殿。",
+      "location": "北京",
+      "image_url": "https://q9.itc.cn/images01/20250819/711a1febec4b4e1388e7e0036a49427b.jpeg",
+      "is_recommended": true
+    },
+    {
+      "name": "黄山风景区",
+      "level": "5A",
+      "description": "天下第一奇山。",
+      "location": "安徽黄山",
+      "image_url": "https://img0.baidu.com/it/u=2788476972,399265201&fm=253&fmt=auto&app=138&f=JPEG?w=667&h=500",
+      "is_recommended": true
+    },
+    {
+      "name": "西湖",
+      "level": "5A",
+      "description": "欲把西湖比西子，淡妆浓抹总相宜。",
+      "location": "杭州",
+      "image_url": "https://img1.baidu.com/it/u=3926521473,2542065934&fm=253&fmt=auto&app=120&f=JPEG?w=667&h=500",
+      "is_recommended": false
+    }
+  ],
+  "hotels": [
+    {
+      "name": "北京饭店",
+      "level": "5-star",
+      "address": "北京市东长安街33号",
+      "description": "历史悠久的豪华酒店。",
+      "is_recommended": true
+    },
+    {
+      "name": "如家快捷酒店",
+      "level": "budget",
+      "address": "上海市南京路",
+      "description": "性价比高，交通便利。",
+      "is_recommended": false
+    },
+    {
+      "name": "希尔顿酒店",
+      "level": "5-star",
+      "address": "深圳市福田区",
+      "description": "国际高端连锁品牌。",
+      "is_recommended": true
+    }
+  ],
+  "news": [
+    {
+      "title": "2026春节旅游预测",
+      "content": "预计今年春节出游人数将创新高...",
+      "published_at": "2026-01-10T10:00:00"
+    },
+    {
+      "title": "新免签国家名单公布",
+      "content": "又有三个国家对我国实施免签政策...",
+      "published_at": "2026-01-12T14:30:00"
+    },
+    {
+      "title": "景区门票优惠活动",
+      "content": "全国百家景区推出半价门票...",
+      "published_at": "2026-01-14T09:00:00"
+    }
+  ],
+  "flights": [
+    {
+      "flight_no": "CA1234",
+      "origin": "北京",
+      "destination": "上海",
+      "departure_time": "2026-02-01T10:00:00",
+      "arrival_time": "2026-02-01T12:00:00",
+      "price": 1200.0
+    },
+    {
+      "flight_no": "MU5678",
+      "origin": "上海",
+      "destination": "北京",
+      "departure_time": "2026-02-02T14:00:00",
+      "arrival_time": "2026-02-02T16:00:00",
+      "price": 1150.0
+    }
+  ],
+  "guides": [
+    {
+      "name": "张导",
+      "language": "中文/English",
+      "rating": 4.9,
+      "description": "资深导游，经验丰富。"
+    },
+    {
+      "name": "李导",
+      "language": "中文",
+      "rating": 4.8,
+      "description": "热情周到，讲解生动。"
+    }
+  ]
+}

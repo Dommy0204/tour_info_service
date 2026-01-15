@@ -1,0 +1,123 @@
+classDiagram
+    class User {
+        +int id
+        +string username
+        +string email
+        +string phone_number
+        +string hashed_password
+        +UserRole role
+        +bool is_active
+        +bool is_applicant
+    }
+
+    class UserRole {
+        <<enumeration>>
+        USER
+        MEMBER
+        COMPANY
+        ADMIN
+        SUPERUSER
+    }
+
+    class TourRoute {
+        +int id
+        +string title
+        +string category
+        +string description
+        +float price
+        +string image_url
+        +bool is_active
+        +datetime created_at
+        +int view_count
+    }
+
+    class ScenicSpot {
+        +int id
+        +string name
+        +string level
+        +string description
+        +string location
+        +string image_url
+        +bool is_recommended
+        +int view_count
+    }
+
+    class Hotel {
+        +int id
+        +string name
+        +string level
+        +string address
+        +string description
+        +bool is_recommended
+        +string image_url
+    }
+
+    class Flight {
+        +int id
+        +string flight_no
+        +string origin
+        +string destination
+        +datetime departure_time
+        +datetime arrival_time
+        +float price
+    }
+
+    class Guide {
+        +int id
+        +string name
+        +string language
+        +float rating
+        +string description
+        +string image_url
+    }
+
+    class News {
+        +int id
+        +string title
+        +string content
+        +datetime published_at
+        +int author_id
+        +string image_url
+    }
+
+    class Message {
+        +int id
+        +string content
+        +int user_id
+        +datetime created_at
+        +string reply_content
+        +datetime reply_at
+    }
+
+    class ForumPost {
+        +int id
+        +string title
+        +string content
+        +int author_id
+        +datetime created_at
+    }
+
+    class ForumComment {
+        +int id
+        +string content
+        +int post_id
+        +int author_id
+        +datetime created_at
+    }
+
+    class CompanyProfile {
+        +int id
+        +int user_id
+        +string name
+        +string contact_info
+        +string description
+    }
+
+    User "1" -- "0..*" News : publishes >
+    User "1" -- "0..*" Message : sends >
+    User "1" -- "0..*" ForumPost : creates >
+    User "1" -- "0..*" ForumComment : comments >
+    User "1" -- "0..1" CompanyProfile : has >
+    ForumPost "1" -- "0..*" ForumComment : contains >
+    UserRole .. User
+

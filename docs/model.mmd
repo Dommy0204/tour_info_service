@@ -1,0 +1,89 @@
+erDiagram
+    User ||--o{ News : publishes
+    User ||--o{ Message : sends
+    User ||--o{ ForumPost : creates
+    User ||--o{ ForumComment : comments
+    User ||--|| CompanyProfile : has
+
+    User {
+        int id PK
+        string username
+        string email
+        string phone_number
+        string password_hash
+        string role
+        boolean is_active
+    }
+
+    TourRoute {
+        int id PK
+        string title
+        string category
+        string description
+        float price
+        string image_url
+        boolean is_active
+        int view_count
+    }
+
+    ScenicSpot {
+        int id PK
+        string name
+        string level
+        string description
+        string location
+        string image_url
+        boolean is_recommended
+        int view_count
+    }
+
+    Hotel {
+        int id PK
+        string name
+        string level
+        string address
+        string description
+        boolean is_recommended
+    }
+
+    News {
+        int id PK
+        string title
+        string content
+        datetime published_at
+        int author_id FK
+    }
+
+    Message {
+        int id PK
+        string content
+        int user_id FK
+        datetime created_at
+        string reply_content
+        datetime reply_at
+    }
+
+    ForumPost {
+        int id PK
+        string title
+        string content
+        int author_id FK
+        datetime created_at
+    }
+
+    ForumComment {
+        int id PK
+        string content
+        int post_id FK
+        int author_id FK
+        datetime created_at
+    }
+
+    CompanyProfile {
+        int id PK
+        int user_id FK
+        string name
+        string contact_info
+        string description
+    }
+

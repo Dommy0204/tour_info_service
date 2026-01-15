@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor User as 用户
+    participant Frontend as 前端界面 (Vue)
+    participant API as 后端 API (FastAPI)
+    participant DB as 数据库 (MySQL)
+
+    Note over User, Frontend: 用户在搜索框输入“故宫”
+
+    User->>Frontend: 点击“搜索”按钮
+    
+    activate Frontend
+    Frontend->>API: GET /api/v1/scenic-spots?q=故宫
+    Note right of Frontend: Query Params: q=故宫, skip=0, limit=10
+    
+    activate API
+    API->>API: 解析查询参数
+    
+    API->>DB: Select * from scenic_spots where name like '%故宫%'
+    activate DB
+    DB-->>API: 返回匹配的景点列表 (List[ScenicSpot])
+    deactivate DB
+    
+    API-->>Frontend: 200 OK (JSON 列表数据)
+    deactivate API
+    
+    Frontend->>Frontend: 渲染景点列表卡片
+    Frontend-->>User: 展示搜索结果
+    deactivate Frontend
+

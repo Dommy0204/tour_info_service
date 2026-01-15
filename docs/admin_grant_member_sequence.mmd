@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor Admin as 管理员
+    participant Frontend as 管理后台界面 (Vue)
+    participant API as 后端 API (FastAPI)
+    participant Auth as 认证/权限组件 (Deps)
+    participant DB as 数据库 (MySQL)
+
+    Note over Admin, Frontend: 管理员在用户列表选中某普通用户
+
+    Admin->>Frontend: 点击“升级为会员”按钮
+    
+    activate Frontend
+    Frontend->>API: PUT /api/v1/users/{user_id}/role
+    Note right of Frontend: Header: Authorization: Bearer <token><br/>Body: { role: "member" }
+    
+    activate API
+    API->>Auth: get_current_active_superuser(token)
+    activate Auth
+    Auth->>Auth: 验证 Token & 检查是否为 Admin/Superuser
+    Auth-->>API: 返回当前管理员 User 对象
+    deactivate Auth
+    
+    alt 权限不足
+        API-->>Frontend: 403 Forbidden
+        Frontend-->>Admin: 提示无权操作
+    else 权限验证通过
+        API->>DB: Update users set role='member' where id={user_id}
+        activate DB
+        DB-->>API: 返回更新后的用户数据
+        deactivate DB
+        
+        API-->>Frontend: 200 OK (User JSON)
+        deactivate API
+        
+        Frontend->>Frontend: 更新列表显示状态
+        Frontend-->>Admin: 显示“操作成功”
+    end
+    deactivate Frontend
+
